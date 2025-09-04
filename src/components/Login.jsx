@@ -10,10 +10,10 @@ function Login() {
   const check = async (e) => {
     e.preventDefault()
     try {
-      const response = await axios.post(
-        `${process.env.REACT_APP_API_URL}/login`,
-        { username: user, password: pass }
-      )
+      const response = await axios.post("http://localhost:5000/login", {
+        username: user,
+        password: pass,
+      })
 
       if (response.data.success) {
         navigate("/success")
