@@ -10,10 +10,10 @@ const Register = () => {
   const handleRegister = async (e) => {
     e.preventDefault()
     try {
-      const res = await axios.post("http://localhost:5000/register", {
-        username,
-        password,
-      })
+      const res = await axios.post(
+        `${process.env.REACT_APP_API_URL}/register`,
+        { username, password }
+      )
       if (res.data.success) {
         alert("Registration successful! Please login.")
         navigate("/")
